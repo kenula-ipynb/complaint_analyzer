@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Complaint Analyzer</title>
+</head>
+<body>
+    <h1>AI Complaint Analyzer</h1>
+    <p>This app classifies customer complaints using AI.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <textarea name="text" rows="6" cols="60"
+                  placeholder="Paste a customer complaint here"></textarea><br><br>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if saved %}
+  <p><b>Saved to database ✅</b></p>
+{% endif %}
+<p><a href="/dashboard/">Go to Dashboard</a></p>
+</body>
+</html>

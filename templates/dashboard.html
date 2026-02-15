@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+    <h1>Dashboard</h1>
+    <p>Recent complaints (latest 20)</p>
+
+    <a href="/">Back to Home</a>
+    <hr>
+
+    {% if recent %}
+        <ul>
+            {% for c in recent %}
+                <li>
+                    <b>{{ c.created_at }}</b><br>
+                     <b>Category:</b> {{ c.predicted_category }} ({{ c.confidence|floatformat:2 }})<br>
+                     {{ c.text }}
+                </li>
+                <br>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No complaints saved yet.</p>
+    {% endif %}
+</body>
+</html>
